@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude-Man | Marcus Andrews Whispers at Machines</title>
+<meta name="description" content="An arcade-style maze game that you can play right here, on a phone or a computer.">
+<link rel="preload" href="../fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>body{--band:#4a2408;--lines:1,.78,.42}.study>.shot{view-transition-name:shot}</style>
+<script type="module" src="../case.js"></script>
+</head>
+<body class="case incase">
+<header class="top">
+  <a class="home on" href="../">Back to all projects</a>
+  <nav class="switch" aria-label="View"><a href="../">Explore</a><a href="../#list">List</a></nav>
+</header>
+<main>
+<div class="band"><canvas id="c" aria-hidden="true"></canvas><button class="hold" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pause motion</span></button>
+  <div><h1>Claude-Man</h1><p>A maze chase with ghosts that think differently</p></div></div>
+<article class="study">
+  <span class="shot"><img src="../img/claude-man.jpg" alt="The Claude-Man start screen, over a blue maze with four ghosts and a round green hero"></span>
+  <section><h2>The problem</h2><div><p>I wanted to show what AI can build with something people would enjoy.  It had to open from a link and play straight away, with nothing to install.</p><p>It also had to feel like a classic arcade game without copying one, so the maze and the characters are original.</p></div></section>
+  <section class="demo open"><h2>Try it</h2><p class="say">Use the arrow keys on a computer.  On a phone, swipe or use the pad.  Press T, or the theme button, to swap between the Retro look and the Claude look.</p>
+    <a class="btn" id="openDemo" href="https://captainfourpack.github.io/claude-man/">Play Claude-Man</a>
+  </section>
+  <section><h2>What went wrong</h2><div><p>In the Claude theme, the hero began as a chat bubble.  It looked odd.  I said so, and Claude redrew it as a round chomper with a small orange spark.</p></div></section>
+  <section><h2>How I built it with AI</h2><div><p>I described the game, and we agreed what it would include before Claude wrote any code.  The whole game is one web page, with no outside code.  The sounds are made by the browser as you play.</p><p>Each ghost hunts in its own way.  One chases you, one gets ahead of you, one comes from the side, and one turns shy when it gets close.</p></div></section>
+  <section><h2>How I checked it</h2><div><p>A script checked the maze: every open tile can be reached, there are no dead ends, and there are 176 dots.  Claude then stepped through the game to test the ghosts, the power pellets, losing a life, finishing a level, both themes, and the phone layout.</p></div></section>
+  <section><h2>Privacy, security, and cost</h2><div><p>Your high score stays on your own device.  The game needs no sign-in, and it is free to run.</p></div></section>
+  <section><h2>What I learnt</h2><div><p>A complete, playable game can go from an idea to a public link in one day.  My part was deciding what it should feel like, and spotting what looked wrong.</p></div></section>
+  <dl class="facts"><div><dt>Checked by</dt><dd>Every tile in the maze can be reached, with no dead ends</dd></div><div><dt>Last checked</dt><dd><time datetime="2026-12-22">22 December 2026</time></dd></div></dl>
+  <p class="end"><a href="https://www.linkedin.com/in/marcus-andrews">LinkedIn</a><a href="mailto:marcus.k.s.andrews@gmail.com">marcus.k.s.andrews@gmail.com</a></p>
+</article>
+</main>
+<dialog id="demo" aria-label="Claude-Man"><div class="bar"><span>Claude-Man</span><button>Close</button></div><iframe title="Claude-Man"></iframe></dialog>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trip Dates | Marcus Andrews Whispers at Machines</title>
+<meta name="description" content="Our friends and family mark the days they can't do, so we can plan the trip around them.">
+<link rel="preload" href="../fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>body{--band:#07393f;--lines:.45,.92,.95}.study>.shot{view-transition-name:shot}</style>
+<script type="module" src="../case.js"></script>
+</head>
+<body class="case incase">
+<header class="top">
+  <a class="home on" href="../">Back to all projects</a>
+  <nav class="switch" aria-label="View"><a href="../">Explore</a><a href="../#list">List</a></nav>
+</header>
+<main>
+<div class="band"><canvas id="c" aria-hidden="true"></canvas><button class="hold" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pause motion</span></button>
+  <div><h1>Trip Dates</h1><p>Finding out when 36 people are free</p></div></div>
+<article class="study">
+  <span class="shot"><img src="../img/trip-dates.jpg" alt="A calendar for March and April 2027, with some days marked as can't do, some as if need be, and two groups of days"></span>
+  <section><h2>The problem</h2><div><p>Jeannie and I have 36 people on our list for the UK trip.  We do not want to book flights and then find out that everyone is away.</p><p>The usual polls ask people to vote on a few dates.  We needed something different: a whole season, the days people cannot do, and answers such as "one day that weekend, I don't mind which".</p></div></section>
+  <section class="demo open"><h2>Try it</h2><p class="say">This is a practice copy, so press anything you like.  Nothing here is saved or sent.  If I sent you your own link, please use that one for your real dates.</p>
+    <a class="btn" id="openDemo" href="try/">Open the practice copy</a>
+  </section>
+  <section><h2>What went wrong</h2><div><p>Mum was one of the first two guests to use it.  She did not know her plans that far ahead, so she tapped some days just to have answered.  Leaving the calendar blank was no better, because that meant she was free every day.</p><p>The page had no honest way to say "I don't know yet".  Now there is a button for it, and Claude checks back a few weeks later.</p></div></section>
+  <section><h2>How I built it with AI</h2><div><p>I told Claude how I wanted it to work, tried each version, and reported what confused me.  The first version counted free days by the week, and people's diaries do not work like that.  We replaced it with groups of days that you drag across.</p><p>Claude also keeps an eye on the answers, tells me who has not replied, and drafts the reminders.  I send every message myself.</p></div></section>
+  <section><h2>How I checked it</h2><div><p>Claude built a pretend Google Sheet and ran the page against it before anything went live.  On the live page, it checked that an unknown link is refused, and that a date outside the trip is refused.</p><p>Jeannie and I were the first to test it on our phones.  Dragging did not work the way we expected, and the Save button was easy to miss.  Both were fixed.</p></div></section>
+  <section><h2>Privacy, security, and cost</h2><div><p>Each guest has a private link and sees only their own answers.  The public page holds no guests' names or contact details.  It runs on free Google and GitHub tools.</p></div></section>
+  <section><h2>What I learnt</h2><div><p>Test with real people early.  Mum found the biggest gap in the design by using it once.</p></div></section>
+  <dl class="facts"><div><dt>Checked by</dt><dd>Mum and Beth, the first two real guests</dd></div><div><dt>Last checked</dt><dd><time datetime="2026-12-11">11 December 2026</time></dd></div></dl>
+  <p class="end"><a href="https://www.linkedin.com/in/marcus-andrews">LinkedIn</a><a href="mailto:marcus.k.s.andrews@gmail.com">marcus.k.s.andrews@gmail.com</a></p>
+</article>
+</main>
+<dialog id="demo" aria-label="Trip Dates"><div class="bar"><span>Trip Dates</span><button>Close</button></div><iframe title="Trip Dates"></iframe></dialog>
+</body>
+</html>

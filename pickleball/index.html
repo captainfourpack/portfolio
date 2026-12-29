@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Siam Pickleball Social Club | Marcus Andrews Whispers at Machines</title>
+<meta name="description" content="My stepdaughter Rose's club website, in English and Thai.  She edits it in a Google Sheet.">
+<link rel="preload" href="../fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>body{--band:#062b18;--lines:.72,.95,.45}.study>.shot{view-transition-name:shot}</style>
+<script type="module" src="../case.js"></script>
+</head>
+<body class="case incase">
+<header class="top">
+  <a class="home on" href="../">Back to all projects</a>
+  <nav class="switch" aria-label="View"><a href="../">Explore</a><a href="../#list">List</a></nav>
+</header>
+<main>
+<div class="band"><canvas id="c" aria-hidden="true"></canvas><button class="hold" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pause motion</span></button>
+  <div><h1>Siam Pickleball Social Club</h1><p>A club website that Rose can run from a spreadsheet</p></div></div>
+<article class="study">
+  <span class="shot"><img src="../img/pickleball.jpg" alt="The Siam Pickleball Social Club home page, with the club crest and a button to book a session"></span>
+  <section><h2>The problem</h2><div><p>Rose, my stepdaughter, runs the Siam Pickleball Social Club in Bangkok.  The site is there to draw in new players, attract sponsors, and give the league a home.</p><p>Rose needs to be able to change the sessions and events herself, without me and without touching any code.</p></div></section>
+  <section class="demo open"><h2>Try it</h2><p class="say">Have a look round, and press ไทย to see it in Thai.  Booking stays on Reclub, where the club already runs its sessions.</p>
+    <a class="btn" id="openDemo" href="https://captainfourpack.github.io/sps-website/">Open the club's website</a>
+  </section>
+  <section><h2>What went wrong</h2><div><p>The club's details were spread across Instagram posters and Reclub.  Claude could not read the picture addresses on Instagram, so it took screenshots of the crest and five posters, and worked from those.</p></div></section>
+  <section><h2>How I built it with AI</h2><div><p>I gave Claude the brief, and it built a working version from what the club had already made public.  The colours come from the club's crest.</p><p>Every session, court, event, and sponsor sits in a Google Sheet.  The site reads the Sheet each time someone opens it.  Rose can type "no" in a column to hide a row, and nothing is deleted.</p></div></section>
+  <section><h2>How I checked it</h2><div><p>Claude tested both languages and the phone layout.  It also changed a cell in the Sheet, watched the change appear on the site, and put it back.  I tried it on my own phone and was happy with it.</p><p>The Thai still needs checking, and Jeannie is going to read it.  Rose has more ideas to add before it becomes the club's official site.</p></div></section>
+  <section><h2>Privacy, security, and cost</h2><div><p>The site uses only what the club has already made public.  It has no sign-in, no forms, and no server, and it is free to run.  If the Sheet cannot be reached, the site shows a built-in copy.</p></div></section>
+  <section><h2>What I learnt</h2><div><p>A small club does not need a complicated system behind its website.  A spreadsheet does the job, and it is something the owner can edit herself.</p></div></section>
+  <dl class="facts"><div><dt>Checked by</dt><dd>An edit in the spreadsheet appeared on the site</dd></div><div><dt>Last checked</dt><dd><time datetime="2026-12-29">29 December 2026</time></dd></div></dl>
+  <p class="end"><a href="https://www.linkedin.com/in/marcus-andrews">LinkedIn</a><a href="mailto:marcus.k.s.andrews@gmail.com">marcus.k.s.andrews@gmail.com</a></p>
+</article>
+</main>
+<dialog id="demo" aria-label="Siam Pickleball Social Club"><div class="bar"><span>Siam Pickleball Social Club</span><button>Close</button></div><iframe title="Siam Pickleball Social Club"></iframe></dialog>
+</body>
+</html>

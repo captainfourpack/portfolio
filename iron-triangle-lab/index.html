@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Iron Triangle Lab | Marcus Andrews Whispers at Machines</title>
+<meta name="description" content="How Marcus Andrews turned a paper interview exercise into a tool with AI, and how he checked it.">
+<link rel="preload" href="../fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>body{--band:#1c1238;--lines:.74,.62,1}.study>.shot{view-transition-name:shot}</style>
+<script type="module" src="../case.js"></script>
+</head>
+<body class="case incase">
+<header class="top">
+  <a class="home on" href="../">Back to all projects</a>
+  <nav class="switch" aria-label="View"><a href="../">Explore</a><a href="../#list">List</a></nav>
+</header>
+<main>
+<div class="band"><canvas id="c" aria-hidden="true"></canvas><button class="hold" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pause motion</span></button>
+  <div><h1>Iron Triangle Lab</h1><p>The job advert that wants everything</p></div></div>
+<article class="study">
+  <span class="shot"><img src="../img/iron-triangle-lab.jpg" alt="The Iron Triangle Lab showing the dream job advert: scope, budget, and timeline at 100, and quality at 0, below the floor"></span>
+  <section><h2>The problem</h2><div><p>Plenty of people get Agile wrong, especially the people who write adverts for project and product managers.  The adverts ask for everything on time, in scope, and under budget.  Quality rarely gets a mention.</p><p>I have an interview exercise for this, and it needs one sheet of paper.  I ask the interviewer to write "scope" along the top edge, turn the page and write "budget", turn it again for "timeline", and once more for "quality".</p><p>Then I ask them to turn the page until everything they want is at the top.  They cannot do it, which is the point.  Agile people know this as the iron triangle, usually drawn with quality left out.</p><p>I had wanted a digital version for a while.  It was one of the first things I wanted to build when I found I could build with AI.</p></div></section>
+  <section class="demo"><h2>Try it</h2><p class="say">You get a fixed number of points to spread across the lines.  Raise one and the others drop.  Press "The dream PM job advert" to put time, scope, and budget at 100, and watch quality fall to zero.</p>
+    <iframe class="inline" src="https://captainfourpack.github.io/iron-triangle-lab/?embed" title="Iron Triangle Lab" loading="lazy"></iframe>
+    <a class="btn" id="openDemo" href="https://captainfourpack.github.io/iron-triangle-lab/">Open it full screen</a>
+  </section>
+  <section><h2>What went wrong</h2><div><p>The first Agile setting locked budget and timeline.  In the triangle, scope then could not move, and scope is the line Agile moves most.  I pointed it out, and Claude unlocked every line.</p></div></section>
+  <section><h2>How I built it with AI</h2><div><p>I instructed Claude to quiz me to elicit my requirements, and then it wrote the code.  I tested each version and said what to change.  It went live the same day.</p><p>Claude pointed out that more scope really needs more time and money, so the sliders show priority: how hard people will fight for each line.  There is no AI inside the tool.  Its comments are scripted.</p><p>A former boss once built a version with AI from my description.  This one is my own.</p></div></section>
+  <section><h2>How I checked it</h2><div><p>I played with it myself.  Claude also wrote checks that work the real page's buttons and sliders.  They confirm that the points add up, locked lines stay locked, and every example gives its planned values.  All 33 passed on 28 December 2026.</p></div></section>
+  <section><h2>Privacy, security, and cost</h2><div><p>The tool saves nothing, needs no sign-in, and is free to run.  A mistake here means a wrong number on a slider, so light testing is enough.</p></div></section>
+  <section><h2>What I learnt</h2><div><p>I learnt how easy it is to build something simple with AI, and how quickly it can be done.</p><p>I also learnt to match the checking to the risk.  A small tool that stores nothing does not need the testing that a tool holding personal data does.</p></div></section>
+  <dl class="facts"><div><dt>Checked by</dt><dd>33 of 33 automated checks passed</dd></div><div><dt>Last checked</dt><dd><time datetime="2026-12-28">28 December 2026</time></dd></div></dl>
+  <p class="end"><a href="https://www.linkedin.com/in/marcus-andrews">LinkedIn</a><a href="mailto:marcus.k.s.andrews@gmail.com">marcus.k.s.andrews@gmail.com</a></p>
+</article>
+</main>
+<dialog id="demo" aria-label="Iron Triangle Lab"><div class="bar"><span>Iron Triangle Lab</span><button>Close</button></div><iframe title="Iron Triangle Lab"></iframe></dialog>
+</body>
+</html>

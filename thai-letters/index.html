@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thai Letter Explainer | Marcus Andrews Whispers at Machines</title>
+<meta name="description" content="Send it a photo of a Thai letter.  It tells you what it is, how urgent it is, and what to do.">
+<link rel="preload" href="../fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>body{--band:#4a1020;--lines:1,.62,.6}.study>.shot{view-transition-name:shot}</style>
+<script type="module" src="../case.js"></script>
+</head>
+<body class="case incase">
+<header class="top">
+  <a class="home on" href="../">Back to all projects</a>
+  <nav class="switch" aria-label="View"><a href="../">Explore</a><a href="../#list">List</a></nav>
+</header>
+<main>
+<div class="band"><canvas id="c" aria-hidden="true"></canvas><button class="hold" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pause motion</span></button>
+  <div><h1>Thai Letter Explainer</h1><p>Help for when an official letter arrives in Thai</p></div></div>
+<article class="study">
+  <span class="shot"><img src="../img/thai-letters.jpg" alt="A made-up Thai electricity bill beside the explanation: urgent, pay by Monday 14 December 2026 or the power may be cut"></span>
+  <section><h2>The problem</h2><div><p>A letter arrives in Thai.  You cannot read it, and you do not know whether it matters.  It could be a sales flyer, or it could be a notice from Immigration with a deadline.  A translation tells you the words, and you still have to work out what to do.</p></div></section>
+  <section><h2>What it does</h2><div><p>You send it a photo.  The answer starts with how urgent the letter is.  Then it says what the letter is, who sent it, what to do, where to go, what to bring, and how much to pay.</p><p>It also checks the letter against your own plans.  In one test, it spotted that an Immigration interview and a hospital check-up fell on the same morning.</p><p>It runs inside each person's own Claude or ChatGPT, so there is nothing to press here.  The letter in the picture is made up, and so is the man it is addressed to.</p></div></section>
+  <section><h2>What went wrong</h2><div><p>Every practice letter has "SAMPLE" stamped on it.  ChatGPT read the stamp on an overdue electricity bill and said there was no need to pay.  That was fair enough, and no use for testing.  The rules now tell it to treat a sample as if it were real.</p><p>Claude once gave one deadline at the top of its answer and a different one further down.  The rules now allow only one.</p></div></section>
+  <section><h2>How I built it with AI</h2><div><p>I answered three rounds of questions from Claude about who it was for and what it should never do.  Claude wrote the rules, and it made ten realistic letters to test them on.</p><p>The letters had traps in them, such as a deadline on a Sunday and a refund scam.</p></div></section>
+  <section><h2>How I checked it</h2><div><p>Nine of the ten letters and one blurred photo were tried in Claude, ChatGPT, or both.  Both AIs called the refund letter a likely scam.  Both admitted that they could not read the blurred photo, and asked for a better one.</p><p>I approved six changes to the rules, and the four letters that had needed work then passed.</p></div></section>
+  <section><h2>Privacy, security, and cost</h2><div><p>I never see anyone's letters, because they stay in that person's own AI account.  It shows only the last four digits of an account number.  It does not give legal advice, and it tells you to confirm anything official with the office.</p></div></section>
+  <section><h2>What I learnt</h2><div><p>An AI account remembers things about its owner, and they can turn up in an answer.  Claude added a personal remark from my own saved settings.  A live demo needs an account that knows nothing about me.</p></div></section>
+  <dl class="facts"><div><dt>Checked by</dt><dd>Nine made-up letters and a blurred photo</dd></div><div><dt>Last checked</dt><dd><time datetime="2026-12-10">10 December 2026</time></dd></div></dl>
+  <p class="end"><a href="https://www.linkedin.com/in/marcus-andrews">LinkedIn</a><a href="mailto:marcus.k.s.andrews@gmail.com">marcus.k.s.andrews@gmail.com</a></p>
+</article>
+</main>
+</body>
+</html>

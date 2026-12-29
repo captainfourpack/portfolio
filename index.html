@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Marcus Andrews Whispers at Machines</title>
+<meta name="description" content="Things Marcus Andrews has built with AI, and how he checked they work.">
+<link rel="preload" href="fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="home.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="#top">Marcus Andrews</a>
+  <address class="reach"><a href="https://www.linkedin.com/in/marcus-andrews">LinkedIn</a><a href="mailto:marcus.k.s.andrews@gmail.com" aria-label="Email marcus.k.s.andrews@gmail.com"><span class="wide">marcus.k.s.andrews@gmail.com</span><span class="narrow">Email</span></a></address>
+  <nav class="switch" aria-label="View"><i></i><a id="toExplore" href="#top" aria-current="true">Explore</a><a id="toList" href="#list">List</a></nav>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="title" id="title">
+      <h1><span class="who">Marcus Andrews</span> <span class="big"><span class="w">Whispers at</span> <span class="m">Machines</span></span></h1>
+      <p>Things I've built with AI, and how I checked they work.</p>
+    </div>
+    <div class="stalk" id="stalk"></div>
+    <div id="markers"></div>
+    <div class="cards" id="cards"></div>
+    <div class="foot">
+      <button id="pause" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pause motion</span></button>
+      <span class="pager"><button id="prev" aria-label="Previous project"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><span id="pageNo" data-page="{n} of {all}"></span><button id="next" aria-label="Next project"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></span>
+    </div>
+  </div>
+  <section class="list" id="list"><div class="inner">
+    <div class="lhead"><h2>All projects</h2><div class="filters" id="filters" role="group" aria-label="Show" hidden><button aria-pressed="true">All</button><button aria-pressed="false">Agents</button><button aria-pressed="false">Evals</button><button aria-pressed="false">Web apps</button></div></div>
+    <div class="grid" id="rows">
+      <!-- One tile per finished project: the first is "lead", the next two "half", then rows of "third".  "wide" fills a row of two.  home.js builds the swirl's cards from these. -->
+      <a class="tile lead" data-tags="Agents, Evals, Web apps" data-short="Travel Agent" href="travel-agent/">
+        <span class="shot"><img src="img/travel-agent.jpg" alt="The trip map: a route from London to Chester to Shropshire drawn on a map of Britain, with the nights at each stop below" draggable="false"><span class="go"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></span></span>
+        <div class="meta"><h3>UK Travel Agent</h3><p>Plans the whole of our UK trip, and reworks it when something changes.</p>
+          <dl><div><dt>Shows</dt><dd>Agents, Evals, Web apps</dd></div><div><dt>Checked by</dt><dd>1,029 route totals matched the agent's own sums</dd></div></dl></div>
+      </a>
+      <a class="tile half" data-tags="Web apps" data-short="Iron Triangle" href="iron-triangle-lab/">
+        <span class="shot"><img src="img/iron-triangle-lab.jpg" alt="The Iron Triangle Lab showing the dream job advert: scope, budget, and timeline at 100, and quality at 0, below the floor" draggable="false"><span class="go"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></span></span>
+        <div class="meta"><h3>Iron Triangle Lab</h3><p>An interview exercise I do with pen and paper, now a tool you can play with.</p>
+          <dl><div><dt>Shows</dt><dd>Web apps</dd></div><div><dt>Checked by</dt><dd>33 of 33 automated checks passed</dd></div></dl></div>
+      </a>
+      <a class="tile half" data-tags="Web apps" data-short="Pickleball" href="pickleball/">
+        <span class="shot"><img src="img/pickleball.jpg" alt="The Siam Pickleball Social Club home page, with the club crest and a button to book a session" draggable="false"><span class="go"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></span></span>
+        <div class="meta"><h3>Siam Pickleball Social Club</h3><p>My stepdaughter Rose's club website, in English and Thai.  She edits it in a Google Sheet.</p>
+          <dl><div><dt>Shows</dt><dd>Web apps</dd></div><div><dt>Checked by</dt><dd>An edit in the spreadsheet appeared on the site</dd></div></dl></div>
+      </a>
+      <a class="tile third" data-tags="Agents, Evals, Web apps" data-short="Job Search" href="job-search/">
+        <span class="shot"><img src="img/job-search.jpg" alt="The match list for a made-up candidate, showing two roles with a match score and a requirements met score for each" draggable="false"><span class="go"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></span></span>
+        <div class="meta"><h3>Job Search Toolkit</h3><p>Interviews you about your career, then scores real adverts against what you want.</p>
+          <dl><div><dt>Shows</dt><dd>Agents, Evals, Web apps</dd></div><div><dt>Checked by</dt><dd>591 automated tests passed</dd></div></dl></div>
+      </a>
+      <a class="tile third" data-tags="Web apps" href="claude-man/">
+        <span class="shot"><img src="img/claude-man.jpg" alt="The Claude-Man start screen, over a blue maze with four ghosts and a round green hero" draggable="false"><span class="go"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></span></span>
+        <div class="meta"><h3>Claude-Man</h3><p>An arcade-style maze game that you can play right here, on a phone or a computer.</p>
+          <dl><div><dt>Shows</dt><dd>Web apps</dd></div><div><dt>Checked by</dt><dd>Every tile in the maze can be reached, with no dead ends</dd></div></dl></div>
+      </a>
+      <a class="tile third" data-tags="Agents, Web apps" href="trip-dates/">
+        <span class="shot"><img src="img/trip-dates.jpg" alt="A calendar for March and April 2027, with some days marked as can't do, some as if need be, and two groups of days" draggable="false"><span class="go"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></span></span>
+        <div class="meta"><h3>Trip Dates</h3><p>Our friends and family mark the days they can't do, so we can plan the trip around them.</p>
+          <dl><div><dt>Shows</dt><dd>Agents, Web apps</dd></div><div><dt>Checked by</dt><dd>Mum and Beth, the first two real guests</dd></div></dl></div>
+      </a>
+      <a class="tile third wide" data-tags="Agents, Evals" data-short="Thai Letters" href="thai-letters/">
+        <span class="shot"><img src="img/thai-letters.jpg" alt="A made-up Thai electricity bill beside the explanation: urgent, pay by Monday 14 December 2026 or the power may be cut" draggable="false"><span class="go"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></span></span>
+        <div class="meta"><h3>Thai Letter Explainer</h3><p>Send it a photo of a Thai letter.  It tells you what it is, how urgent it is, and what to do.</p>
+          <dl><div><dt>Shows</dt><dd>Agents, Evals</dd></div><div><dt>Checked by</dt><dd>Nine made-up letters and a blurred photo</dd></div></dl></div>
+      </a>
+      <a class="tile third wide" data-tags="Agents, Web apps" href="ai-teaching/">
+        <span class="shot"><img src="img/ai-teaching.jpg" alt="The top of Marcus's AI teaching website, with his photo and the words AI guide and teacher" draggable="false"><span class="go"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></span></span>
+        <div class="meta"><h3>AI Lessons</h3><p>My teaching website, a first lesson, and a starter kit for your own AI assistant.</p>
+          <dl><div><dt>Shows</dt><dd>Agents, Web apps</dd></div><div><dt>Checked by</dt><dd>A made-up client's first seven conversations</dd></div></dl></div>
+      </a>
+    </div>
+    <p class="end"><a href="https://www.linkedin.com/in/marcus-andrews">LinkedIn</a><a href="mailto:marcus.k.s.andrews@gmail.com">marcus.k.s.andrews@gmail.com</a></p>
+  </div></section>
+</main>
+</body>
+</html>

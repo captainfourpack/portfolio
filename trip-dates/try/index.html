@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Your dates</title>
+<style>
+  :root {
+    --ink: #202124; --muted: #5f6368; --line: #dadce0; --bg: #f8f9fa;
+    --cant: #d93025; --maybe: #b06000; --maybe-bg: #feefc3;
+    --blue: #1a73e8; --navy: #1f3864;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--navy); color: #fff; padding: 20px 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  header h1 { margin: 0 0 4px; font-size: 22px; }
+  header p { margin: 0; opacity: .85; }
+  .helpbtn { flex: none; background: #fff; color: var(--navy); border: 0; border-radius: 18px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .helpbtn:focus-visible, .helpclose:focus-visible { outline: 3px solid #aecbfa; outline-offset: 2px; }
+  .helplink { color: var(--blue); background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+  .overlay { position: fixed; inset: 0; background: rgba(32, 33, 36, .5); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
+  @media (min-width: 640px) { .overlay { align-items: center; } }
+  .helppanel { background: #fff; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; border-radius: 16px 16px 0 0; padding: 20px; line-height: 1.5; }
+  @media (min-width: 640px) { .helppanel { border-radius: 16px; } }
+  .helphead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .helphead h2 { margin: 0; font-size: 20px; }
+  .helpclose { border: 1px solid var(--line); background: #fff; border-radius: 50%; width: 36px; height: 36px; font-size: 20px; cursor: pointer; color: var(--muted); }
+  .helppanel h3 { margin: 18px 0 8px; }
+  .helppanel ol { margin: 0; padding-left: 22px; }
+  .helppanel li { margin-bottom: 8px; }
+  .helppanel details { border-top: 1px solid var(--line); padding: 10px 0; }
+  .helppanel summary { cursor: pointer; font-weight: bold; }
+  .helppanel details p { margin: 8px 0 0; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .intro p { margin: 0 0 10px; line-height: 1.5; }
+  .intro > p:last-child { margin-bottom: 0; }
+  .banner { background: #e8f0fe; border: 1px solid #aecbfa; color: #174ea6; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; line-height: 1.5; }
+  .status { text-align: center; padding: 40px 16px; line-height: 1.5; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 18px; height: 18px; border-radius: 4px; border: 1px solid var(--line); background: #fff; display: inline-block; }
+  .swatch.cant { background: var(--cant); border-color: var(--cant); }
+  .swatch.maybe { background: var(--maybe-bg); border-color: #f9ab00; }
+  .swatch.group { background: #d2e3fc; border: 2px solid #1a73e8; }
+  .months { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .months { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1060px) { .months { grid-template-columns: repeat(3, 1fr); } }
+  .month { margin-bottom: 0; }
+  .month h2 { font-size: 18px; margin: 0 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .dow { font-size: 12px; color: var(--muted); text-align: center; padding: 2px 0 4px; }
+  .day { aspect-ratio: 1 / 1; min-height: 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; font-size: 15px; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; position: relative; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .day:hover { border-color: var(--blue); }
+  .day:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .day small { font-size: 9px; line-height: 1; margin-top: 2px; text-transform: uppercase; letter-spacing: .02em; }
+  .day.cant { background: var(--cant); border-color: var(--cant); color: #fff; }
+  .day.maybe { background: var(--maybe-bg); border-color: #f9ab00; color: var(--maybe); }
+  .day.grouped { border-width: 2px; }
+  .day .tag { position: absolute; top: 2px; right: 4px; font-size: 10px; font-weight: bold; }
+  .day.out { background: repeating-linear-gradient(45deg, #f1f3f4, #f1f3f4 4px, #e8eaed 4px, #e8eaed 8px); color: #9aa0a6; border-color: #e8eaed; cursor: default; }
+  .editing .day:not(.out):not(.grouped) { border-style: dashed; }
+  .day { touch-action: pan-y; }   /* sideways drags go to the page, so a sideways drag makes a day group without a hold */
+  .day.dragging { outline: 3px solid var(--blue); outline-offset: -1px; background: #d2e3fc; color: var(--ink); }
+  .blank { visibility: hidden; }
+  .toolrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
+  .tip { font-size: 13px; color: var(--muted); }
+  @media (max-width: 420px) { main { padding: 10px; } .card { padding: 12px; } .grid { gap: 3px; } .day { font-size: 14px; } }
+  .btn { border: 1px solid var(--blue); background: #fff; color: var(--blue); border-radius: 18px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.primary { background: var(--blue); color: #fff; font-weight: bold; }
+  .btn.quiet { border-color: var(--line); color: var(--muted); }
+  .groups h3 { margin: 0 0 6px; font-size: 16px; }
+  .groups p { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+  .grouprow { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .grouprow .dot { flex: none; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+  .grouprow .what { flex: 1; line-height: 1.35; }
+  textarea { width: 100%; min-height: 90px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: inherit; resize: vertical; }
+  .savebar { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 12px 16px; display: flex; gap: 10px 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; z-index: 5; }
+  .savebar.edit { background: #e8f0fe; border-top: 2px solid var(--blue); }
+  .summary { font-size: 14px; color: var(--muted); flex: 1 1 200px; }
+  .summary .unsaved { color: var(--cant); font-weight: bold; }
+  .savebar.dirty { background: #fef7e0; border-top: 3px solid #f9ab00; }
+  .savebar .btn.save { font-size: 16px; padding: 12px 22px; }
+  .savebar.dirty .btn.save { box-shadow: 0 0 0 4px rgba(26,115,232,.25); }
+  .edit .summary { color: #174ea6; }
+  .stepper { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+  .stepper button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--blue); background: #fff; color: var(--blue); font-size: 18px; cursor: pointer; }
+  .stepper button:disabled { opacity: .35; cursor: default; }
+  .stepper b { min-width: 14px; text-align: center; }
+  .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: #202124; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90vw; text-align: center; z-index: 10; }
+  .toast.show { opacity: 1; }
+  h3 { margin: 0 0 8px; font-size: 16px; }
+  .unsurebox { background: #f1f3f4; border-radius: 10px; padding: 12px 14px; margin: 4px 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .unsurebox p { margin: 0; flex: 1 1 260px; }
+  .unsurebox .btn { font-size: 15px; padding: 10px 18px; }
+  .unsurenote { color: #174ea6; font-weight: bold; }
+  .choice { background: #fff; width: 100%; max-width: 440px; border-radius: 16px 16px 0 0; padding: 20px; line-height: 1.5; }
+  @media (min-width: 640px) { .choice { border-radius: 16px; } }
+  .choice h2 { margin: 0 0 8px; font-size: 20px; }
+  .choice p { margin: 0 0 16px; }
+  .choice .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .choice .btn { font-size: 15px; padding: 10px 18px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 id="greeting">Your dates</h1>
+    <p id="tripline"></p>
+  </div>
+  <button class="helpbtn" id="helpbtn" aria-haspopup="dialog">Need help?</button>
+</header>
+
+<main>
+  <section class="card status" id="status">Loading your dates…</section>
+
+  <div id="app" hidden>
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="card intro" id="intro">
+      <div id="introtext"></div>
+      <p id="replyby" hidden></p>
+      <div class="unsurebox">
+        <p><strong>It's a long way off, so if you don't know your plans yet, that's fine.</strong>  Mark anything you already know, then tap <strong>Not sure yet</strong>. I'll check back with you in a few weeks.</p>
+        <button class="btn" type="button" id="unsurebtn">Not sure yet</button>
+      </div>
+      <p class="unsurenote" id="unsurenote" hidden>You've told me you're not sure yet. When you know more, mark your days and press Save my dates.</p>
+      <p><strong>Tap any day you can't do.</strong>  Tap it again for "if need be", and once more to clear it. Leave a day alone if you're free.</p>
+      <p><strong>Free for only some days in a stretch?</strong>  Say one day over a weekend, or two days across a fortnight. Drag across those days, or use <strong>Group some days</strong>, then say how many of them you could do.</p>
+      <p><strong>When you've finished, press Save my dates</strong> at the bottom of the screen. Nothing is kept until you do.</p>
+      <p>Nobody else sees your answers. This link is just for you, and you can come back and change them any time.</p>
+      <p>Not sure how it works? <button class="helplink" type="button" data-help>See the help</button>.</p>
+    </section>
+
+    <section class="card tools">
+      <div class="legend">
+        <span><i class="swatch"></i> Free</span>
+        <span><i class="swatch maybe"></i> If need be</span>
+        <span><i class="swatch cant"></i> Can't do</span>
+        <span><i class="swatch group"></i> Day group: I could do some of these days</span>
+      </div>
+      <div class="toolrow">
+        <button class="btn addgroup">+ Group some days</button>
+        <span class="tip">Or drag across the days. On a phone, drag sideways along a week, or press and hold a day first to drag up or down.</span>
+      </div>
+    </section>
+
+    <section class="months" id="months"></section>
+
+    <section class="card groups" style="margin-top:16px">
+      <h3>Your day groups</h3>
+      <p>A day group is a set of days where you could do some, but not all of them.</p>
+      <div id="grouplist"></div>
+      <button class="btn addgroup">+ Group some days</button>
+    </section>
+
+    <section class="card">
+      <h3>Anything else?</h3>
+      <textarea id="notes" maxlength="2000" placeholder="For example: weekends are easiest, on weekdays I can only do evenings, or I could come into London."></textarea>
+    </section>
+  </div>
+</main>
+
+<div class="savebar" id="bar" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="overlay" id="choose" hidden>
+  <section class="choice" role="dialog" aria-modal="true" aria-labelledby="choosetitle">
+    <h2 id="choosetitle">You haven't marked any days</h2>
+    <p>Are you free every day, or are you not sure yet?</p>
+    <div class="btns">
+      <button class="btn primary" type="button" id="choosefree">I'm free every day</button>
+      <button class="btn" type="button" id="chooseunsure">Not sure yet</button>
+      <button class="btn quiet" type="button" id="chooseback">Go back</button>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="help" hidden>
+  <section class="helppanel" role="dialog" aria-modal="true" aria-labelledby="helptitle">
+    <div class="helphead">
+      <h2 id="helptitle">How it works</h2>
+      <button class="helpclose" id="helpclose" aria-label="Close the help">&times;</button>
+    </div>
+    <ol>
+      <li><strong>Tap a day you can't do.</strong>  It turns red.</li>
+      <li><strong>Tap it again</strong> if you'd rather not, but could if need be. It turns yellow.</li>
+      <li><strong>Tap it once more</strong> to clear it. Any day you leave alone counts as free.</li>
+      <li><strong>Free for only some days in a stretch?</strong>  Drag across those days to make a day group. On a phone, drag sideways along a week, or press and hold the first day for a moment to drag up or down. Or tap <strong>Group some days</strong> and tap the days one by one. Then use <strong>&minus;</strong> and <strong>+</strong> to say how many of them you could do, and press <strong>Done</strong>.</li>
+      <li><strong>Press Save my dates</strong> at the bottom of the screen. Nothing is kept until you do. You can come back with the same link and change your answers any time.</li>
+    </ol>
+    <p>Don't know your plans yet? Mark anything you already know, then tap <strong>Not sure yet</strong> near the top of the page. I'll check back with you in a few weeks.</p>
+
+    <h3>Questions</h3>
+    <details><summary>I don't know my plans yet. What do I do?</summary>
+      <p>Tap <strong>Not sure yet</strong> near the top of the page. You don't need to mark any days, but if you already know some, mark those first. I'll check back with you in a few weeks, and less often after that. When you know more, come back with the same link, mark your days, and press Save my dates.</p></details>
+    <details><summary>What does "if need be" mean?</summary>
+      <p>A day you'd rather keep free, but could give up to see Marcus and Jeannie.</p></details>
+    <details><summary>What's a day group?</summary>
+      <p>A set of days where you could do some, but not all. For example: "I'm busy most of that fortnight, but I could do any two of those days." Or: "I could do one day of that weekend, either one."</p></details>
+    <details><summary>How do I change or delete a day group?</summary>
+      <p>Tap a day in the group to take it out. Tap a free day while the group is open to add it. To remove a whole group, press <strong>Delete</strong> next to it under "Your day groups".</p></details>
+    <details><summary>I made a mistake. How do I undo it?</summary>
+      <p>Tap the day again until it shows what you mean. Nothing changes for anyone else until you press Save, and you can change your answers again after saving.</p></details>
+    <details><summary>Can my partner use my link?</summary>
+      <p>Your link is just for you. If your partner might come along too, say so in the "Anything else?" box. If you're answering for a child, say so there as well.</p></details>
+    <details><summary>Did my answers save?</summary>
+      <p>Only if you pressed <strong>Save my dates</strong>. The bar at the bottom of the screen turns yellow and says "Not saved yet" while you have changes to save. Once it says your dates are saved, you can close the page.</p></details>
+    <details><summary>Who sees my answers?</summary>
+      <p>Only Marcus, Jeannie, and me. Other guests never see them.</p></details>
+    <details><summary>Why are some days greyed out?</summary>
+      <p>They're outside the dates Marcus and Jeannie are now looking at. Your answers for those days are kept, in case the dates change again.</p></details>
+    <details><summary>Something isn't working.</summary>
+      <p>Message Marcus and tell him what happened. Your saved answers are safe.</p></details>
+  </section>
+</div>
+
+<script>
+/* Stands in for the Google Sheet.  Nothing leaves this page, and a reload clears it. */
+(function () {
+  const trip = { line: "UK trip, spring 2027 (demo)", start: "2027-03-01", end: "2027-05-31", intro: "This is a demo copy, so press anything you like.  Nothing you mark here is saved or sent to anyone.\n\nIn the real one, each guest has their own link.  They mark the days they CAN'T do, and their answers go into a Google Sheet for Marcus and Jeannie." };
+  let saved = { cant: ["2027-03-08", "2027-03-09", "2027-03-10", "2027-03-11", "2027-03-12", "2027-04-02", "2027-04-05"], maybe: ["2027-03-19", "2027-03-22"], groups: [{ letter: "A", n: 1, days: ["2027-03-27", "2027-03-28"] }, { letter: "B", n: 3, days: ["2027-04-12", "2027-04-13", "2027-04-14", "2027-04-15", "2027-04-16"] }], notes: "" };
+  window.fetch = async (url, o) => { if (o && o.method === "POST") saved = JSON.parse(o.body); return new Response(JSON.stringify({ ok: true, first: "there", trip, saved })); };
+})();
+</script>
+<script>
+  // The Apps Script web app's address, from Deploy > Manage deployments.
+  const API_URL = "demo";
+
+  const COLOURS = ["#1a73e8", "#188038", "#9334e6", "#e37400", "#c5221f", "#007b83"];
+  const TINTS   = ["#d2e3fc", "#ceead6", "#e9d2fd", "#fedfc8", "#fad2cf", "#c9eef0"];
+
+  let token = "", first = "", trip = null;
+  let state = {};     // "YYYY-MM-DD" -> "cant" | "maybe"
+  let groups = [];    // {id, letter, days: Set, n}
+  let editing = null; // the open day group
+  let nextId = 0, dirty = false, saving = false;
+  let unsure = false; // the guest has told Iris they don't know their plans yet
+
+  const $ = id => document.getElementById(id);
+  const key = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const parse = k => new Date(k + "T12:00");
+  const fmt = d => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  const short = d => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const narrowed = () => trip.narrowedStart && trip.narrowedEnd;
+  const inFull = k => k >= trip.start && k <= trip.end;
+  const inWindow = d => { const k = typeof d === "string" ? d : key(d); return narrowed() ? k >= trip.narrowedStart && k <= trip.narrowedEnd : inFull(k); };
+  const letter = g => g.letter;
+  const colour = g => COLOURS[g.id % COLOURS.length];
+  const tint = g => TINTS[g.id % TINTS.length];
+  const groupOf = k => groups.find(g => g.days.has(k));
+  const changed = () => { dirty = true; };
+
+  // ---- Loading and saving ------------------------------------------------
+
+  function readToken() {
+    const m = (location.hash.match(/[#&]t=([0-9a-f]{16})/) || location.search.match(/[?&]t=([0-9a-f]{16})/));
+    return m ? m[1] : "";
+  }
+
+  function showStatus(html) {
+    $("status").innerHTML = html;
+    $("status").hidden = false;
+    $("app").hidden = true;
+    $("bar").hidden = true;
+  }
+
+  async function start() {
+    token = "demo";
+    if (!token) { showStatus("This page needs your personal link. Please use the link Marcus sent you."); return; }
+    showStatus("Loading your dates…");
+    let res;
+    try {
+      res = await (await fetch(API_URL + "?t=" + token)).json();
+    } catch (err) {
+      showStatus("Sorry, your dates couldn't be loaded. Please check your connection and try again.");
+      return;
+    }
+    if (!res.ok) {
+      showStatus(res.error === "unknown-link" ? "Sorry, this link isn't recognised. Please check it with Marcus." : "Sorry, something went wrong. Please try again later.");
+      return;
+    }
+    first = res.first; trip = res.trip;
+    document.title = trip.line || "Your dates";
+    $("greeting").textContent = "Hi " + first;
+    $("tripline").textContent = trip.line;
+    $("introtext").innerHTML = "";
+    String(trip.intro).split(/\n\s*\n/).filter(p => p.trim()).forEach(p => {
+      const el = document.createElement("p"); el.textContent = p.trim(); $("introtext").appendChild(el);
+    });
+    if (trip.replyBy) { $("replyby").hidden = false; $("replyby").innerHTML = "<strong>Please answer by " + fmt(parse(trip.replyBy)) + ".</strong>"; }
+    if (narrowed()) {
+      $("banner").hidden = false;
+      $("banner").innerHTML = "<strong>The dates have narrowed.</strong>  Marcus and Jeannie are now looking at " + fmt(parse(trip.narrowedStart)) + " to " + fmt(parse(trip.narrowedEnd)) + ". Your earlier answers are kept. Please check the days that are left.";
+    }
+    loadSaved(res.saved);
+    $("status").hidden = true;
+    $("app").hidden = false;
+    $("bar").hidden = false;
+    dirty = false;
+    render();
+  }
+
+  function loadSaved(saved) {
+    state = {}; groups = []; editing = null; nextId = 0;
+    unsure = !!(saved && saved.unsure);
+    if (!saved) return;
+    (saved.cant || []).forEach(k => { if (inFull(k)) state[k] = "cant"; });
+    (saved.maybe || []).forEach(k => { if (inFull(k)) state[k] = "maybe"; });
+    (saved.groups || []).forEach(s => {
+      const g = { id: nextId++, letter: s.letter || "", days: new Set(s.days.filter(inFull)), n: s.n };
+      if (g.days.size < 2) return;
+      if (!g.letter || groups.some(x => x.letter === g.letter)) g.letter = freeLetter();
+      clampN(g); groups.push(g);
+    });
+    $("notes").value = saved.notes || "";
+  }
+
+  // Nothing marked is ambiguous: free every day, or not sure yet?  So the guest is asked.
+  function nothingMarked() {
+    return !Object.keys(state).some(inFull) && !groups.some(g => g.days.size >= 2);
+  }
+  function askOrSave() {
+    closeGroup();
+    if (nothingMarked()) { $("choose").hidden = false; document.body.style.overflow = "hidden"; $("choosefree").focus(); render(); return; }
+    save(false);
+  }
+  function closeChoose() { $("choose").hidden = true; document.body.style.overflow = ""; }
+
+  async function save(asUnsure) {
+    closeGroup();
+    const body = {
+      t: token,
+      unsure: asUnsure === true,
+      cant: Object.keys(state).filter(k => state[k] === "cant" && inFull(k)),
+      maybe: Object.keys(state).filter(k => state[k] === "maybe" && inFull(k)),
+      groups: groups.filter(g => g.days.size >= 2).map(g => ({ letter: g.letter, n: g.n, days: [...g.days].sort() })),
+      notes: $("notes").value
+    };
+    saving = true; render();
+    try {
+      const res = await (await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })).json();
+      if (!res.ok) throw new Error(res.error);
+      dirty = false;
+      unsure = body.unsure;
+      toast(unsure ? "That works. In the real one, you'd hear back in a few weeks. Nothing was sent from this practice copy."
+                   : "That works. This is the practice copy, so nothing was saved or sent.");
+    } catch (err) {
+      toast("Sorry, that didn't save. Please check your connection and try again.");
+    }
+    saving = false; render();
+  }
+
+  // ---- Day groups ----------------------------------------------------------
+
+  // A day group needs at least two days, and "N" is always fewer than all of them.
+  const clampN = g => { g.n = Math.max(1, Math.min(g.n, g.days.size - 1)); };
+  function freeLetter() {
+    const used = new Set(groups.map(g => g.letter));
+    let c = 65; while (used.has(String.fromCharCode(c))) c++;
+    return String.fromCharCode(c);
+  }
+  // Each day group keeps its letter for life, so letters never shuffle when another group goes.
+  function newGroup() {
+    const g = { id: nextId++, letter: freeLetter(), days: new Set(), n: 1 };
+    groups.push(g);
+    return g;
+  }
+  // A day group with fewer than two days can't stand, so it is dissolved, and the guest is told.
+  function dissolve(g) {
+    groups = groups.filter(x => x !== g);
+    if (g.days.size === 1) toast("Day group " + g.letter + " needs at least two days, so " + describe(g) + " is free again.");
+    if (editing === g) editing = null;
+  }
+  function closeGroup() {
+    if (editing && editing.days.size < 2) dissolve(editing);
+    editing = null;
+  }
+  function describe(g) {
+    const runs = [];
+    [...g.days].sort().forEach(k => {
+      const d = parse(k), last = runs[runs.length - 1];
+      if (last && Math.round((d - last[1]) / 864e5) === 1) last[1] = d; else runs.push([d, d]);
+    });
+    return runs.map(([a, b]) => +a === +b ? short(a) : short(a) + " to " + short(b)).join(", ");
+  }
+
+  // Tapping a day in any day group takes it out of that group, and opens that group.
+  // Tapping a free day adds it to the open group, if one is open.
+  function tapDay(k) {
+    const g = groupOf(k);
+    if (g) {
+      if (editing !== g) closeGroup();
+      g.days.delete(k); editing = g; clampN(g);
+    } else if (editing) {
+      editing.days.add(k); delete state[k]; clampN(editing);
+    } else {
+      const s = state[k];
+      if (!s) state[k] = "cant"; else if (s === "cant") state[k] = "maybe"; else delete state[k];
+    }
+    changed(); render();
+  }
+
+  // ---- Drawing ---------------------------------------------------------------
+
+  function render() {
+    const root = $("months");
+    root.className = "months" + (editing ? " editing" : "");
+    root.innerHTML = "";
+    const s = parse(trip.start), e = parse(trip.end);
+    for (let m = new Date(s.getFullYear(), s.getMonth(), 1); m <= e; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
+      const card = document.createElement("div");
+      card.className = "card month";
+      const last = new Date(m.getFullYear(), m.getMonth() + 1, 0);
+      card.innerHTML = "<h2>" + m.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) + "</h2>";
+      const grid = document.createElement("div");
+      grid.className = "grid";
+      ["M", "T", "W", "T", "F", "S", "S"].forEach(t => grid.insertAdjacentHTML("beforeend", '<div class="dow">' + t + "</div>"));
+      for (let i = 0; i < (m.getDay() + 6) % 7; i++) grid.insertAdjacentHTML("beforeend", '<div class="blank"></div>');
+      for (let day = 1; day <= last.getDate(); day++) {
+        const d = new Date(m.getFullYear(), m.getMonth(), day), k = key(d), ok = inWindow(k), st = state[k], g = groupOf(k);
+        const b = document.createElement("button");
+        b.className = "day";
+        if (!ok) { b.className += " out"; b.disabled = true; b.textContent = day; b.setAttribute("aria-label", fmt(d) + ": outside the dates"); grid.appendChild(b); continue; }
+        if (g) {
+          b.className += " grouped";
+          b.style.background = tint(g); b.style.borderColor = colour(g);
+          if (editing && editing !== g) b.style.opacity = .55;
+          b.innerHTML = day + '<span class="tag" style="color:' + colour(g) + '">' + letter(g) + "</span>";
+          b.setAttribute("aria-label", fmt(d) + ": in day group " + letter(g));
+        } else {
+          if (st) b.className += " " + st;
+          b.innerHTML = day + (st === "cant" ? "<small>can't</small>" : st === "maybe" ? "<small>if need</small>" : "");
+          b.setAttribute("aria-label", fmt(d) + ": " + (st === "cant" ? "can't do" : st === "maybe" ? "if need be" : "free"));
+        }
+        b.dataset.k = k;
+        b.onclick = ev => { if (ev.detail === 0) tapDay(k); };   // keyboard; pointer taps go through the drag handlers
+        b.onmousedown = ev => { if (ev.button === 0) { ev.preventDefault(); drag = { start: k, cur: k, moved: false, armed: true }; paintDrag(); } };
+        b.addEventListener("touchstart", ev => {
+          const t = ev.touches[0];
+          drag = { start: k, cur: k, moved: false, armed: false, x: t.clientX, y: t.clientY, touch: true };
+          drag.timer = setTimeout(() => { if (drag) { drag.armed = true; if (navigator.vibrate) navigator.vibrate(15); paintDrag(); } }, 350);
+        }, { passive: true });
+        b.oncontextmenu = ev => ev.preventDefault();
+        grid.appendChild(b);
+      }
+      card.appendChild(grid);
+      root.appendChild(card);
+    }
+    renderGroups();
+    renderBar();
+  }
+
+  function renderGroups() {
+    const list = $("grouplist");
+    list.innerHTML = "";
+    groups.filter(g => g.days.size).forEach(g => {
+      const row = document.createElement("div");
+      row.className = "grouprow";
+      row.innerHTML = '<span class="dot" style="background:' + colour(g) + '">' + letter(g) + '</span><span class="what">' +
+        (g.days.size < 2 ? "Needs at least one more day: " : "I could do <b>" + g.n + "</b> of these " + g.days.size + " days: ") + describe(g) + "</span>";
+      const ed = document.createElement("button");
+      ed.className = "btn quiet"; ed.textContent = "Edit";
+      ed.setAttribute("aria-label", "Edit day group " + letter(g));
+      ed.onclick = () => { closeGroup(); editing = g; render(); window.scrollTo({ top: $("months").offsetTop - 10, behavior: "smooth" }); };
+      const del = document.createElement("button");
+      del.className = "btn quiet"; del.textContent = "Delete";
+      del.setAttribute("aria-label", "Delete day group " + letter(g));
+      del.onclick = () => { groups = groups.filter(y => y !== g); if (editing === g) editing = null; changed(); render(); toast("Day group " + letter(g) + " deleted. Those days are free again."); };
+      row.append(ed, del);
+      list.appendChild(row);
+    });
+    document.querySelectorAll(".addgroup").forEach(btn => btn.disabled = !!editing);
+  }
+
+  function renderBar() {
+    $("unsurenote").hidden = !unsure;
+    $("unsurebtn").disabled = saving;
+    const bar = $("bar");
+    bar.className = "savebar" + (editing ? " edit" : dirty ? " dirty" : "");
+    bar.innerHTML = "";
+    if (editing) {
+      const g = editing, size = g.days.size;
+      const msg = document.createElement("span");
+      msg.className = "summary";
+      msg.innerHTML = "<b>Day group " + letter(g) + (size ? " (" + describe(g) + ")" : "") + ":</b> " +
+        (size === 0 ? "tap or drag across the days you could choose from." :
+         size === 1 ? "pick at least one more day." : "tap a free day to add it, or a day in the group to take it out.");
+      bar.appendChild(msg);
+      if (size >= 2) {
+        const st = document.createElement("span");
+        st.className = "stepper";
+        st.innerHTML = "I could do <button aria-label='fewer'>&minus;</button><b>" + g.n + "</b><button aria-label='more'>+</button> of these " + size + " days";
+        const [minus, plus] = st.querySelectorAll("button");
+        minus.disabled = g.n <= 1; plus.disabled = g.n >= size - 1;
+        minus.onclick = () => { g.n--; clampN(g); changed(); render(); };
+        plus.onclick = () => { g.n++; clampN(g); changed(); render(); };
+        bar.appendChild(st);
+      }
+      const del = document.createElement("button");
+      del.className = "btn quiet"; del.textContent = "Delete group";
+      del.onclick = () => { groups = groups.filter(x => x !== g); editing = null; changed(); render(); };
+      const done = document.createElement("button");
+      done.className = "btn primary"; done.textContent = "Done";
+      done.onclick = () => { closeGroup(); render(); if (dirty) toast("Now press Save my dates to keep your answers."); };
+      bar.append(del, done);
+    } else {
+      const v = Object.entries(state).filter(([k]) => inWindow(k));
+      const c = v.filter(([, s]) => s === "cant").length, m = v.filter(([, s]) => s === "maybe").length, gs = groups.filter(g => g.days.size).length;
+      const parts = [];
+      if (c) parts.push(c + (c === 1 ? " day you can't do" : " days you can't do"));
+      if (m) parts.push(m + (m === 1 ? " day if need be" : " days if need be"));
+      if (gs) parts.push(gs + (gs === 1 ? " day group" : " day groups"));
+      const sum = document.createElement("span");
+      sum.className = "summary";
+      sum.textContent = (parts.length ? "Marked: " + parts.join(", ") + ". " : "Nothing marked yet. ") + (unsure && !dirty ? "Saved as not sure yet. " : "");
+      if (dirty) sum.insertAdjacentHTML("beforeend", '<span class="unsaved">Not saved yet.</span>');
+      const btn = document.createElement("button");
+      btn.className = "btn primary save"; btn.textContent = saving ? "Saving…" : "Save my dates";
+      btn.disabled = saving;
+      btn.onclick = askOrSave;
+      bar.append(sum, btn);
+    }
+  }
+
+  function toast(t) {
+    const el = $("toast");
+    el.textContent = t; el.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+
+  // ---- Dragging across days captures them into a day group --------------------
+
+  let drag = null;
+  function rangeKeys(a, b) {
+    let s = parse(a), e = parse(b);
+    if (s > e) [s, e] = [e, s];
+    const out = [];
+    for (const d = new Date(s); d <= e; d.setDate(d.getDate() + 1)) if (inWindow(d)) out.push(key(d));
+    return out;
+  }
+  function paintDrag() {
+    const ks = drag && drag.armed ? new Set(rangeKeys(drag.start, drag.cur)) : new Set();
+    document.querySelectorAll(".day[data-k]").forEach(el => el.classList.toggle("dragging", ks.has(el.dataset.k)));
+  }
+  function dragTo(el) {
+    const d = el && el.closest(".day[data-k]");
+    if (d && d.dataset.k !== drag.cur) { drag.cur = d.dataset.k; drag.moved = true; paintDrag(); }
+  }
+  function endDrag() {
+    const d = drag; drag = null;
+    clearTimeout(d.timer);
+    if (!d.armed || (!d.moved && !d.touch)) { paintDrag(); tapDay(d.start); return; }
+    const ks = rangeKeys(d.start, d.cur);
+    // A drag that starts inside the open day group extends it. Any other drag closes it and starts a new one.
+    let g = editing && editing.days.has(d.start) ? editing : null;
+    if (!g) { closeGroup(); g = newGroup(); editing = g; }
+    ks.forEach(k => { const o = groupOf(k); if (o && o !== g) { o.days.delete(k); clampN(o); } g.days.add(k); delete state[k]; });
+    groups.filter(x => x !== g && x.days.size < 2).forEach(dissolve);
+    clampN(g);
+    changed(); render();
+  }
+  document.addEventListener("mousemove", e => { if (drag) dragTo(e.target); });
+  document.addEventListener("mouseup", () => { if (drag && !drag.touch) endDrag(); });
+  document.addEventListener("touchmove", e => {
+    if (!drag) return;
+    const t = e.touches[0];
+    if (!drag.armed) {
+      const dx = Math.abs(t.clientX - drag.x), dy = Math.abs(t.clientY - drag.y);
+      if (Math.hypot(dx, dy) <= 8) return;
+      clearTimeout(drag.timer);
+      if (dy >= dx) { drag = null; return; }   // up or down without a hold is a scroll, not a drag
+      drag.armed = true;                       // sideways starts a drag at once, since the page can't scroll sideways
+    }
+    e.preventDefault();
+    dragTo(document.elementFromPoint(t.clientX, t.clientY));
+  }, { passive: false });
+  document.addEventListener("touchend", e => { if (drag && drag.touch) { e.preventDefault(); endDrag(); } }, { passive: false });
+  document.addEventListener("touchcancel", () => { if (drag) { clearTimeout(drag.timer); drag = null; paintDrag(); } });
+
+  document.querySelectorAll(".addgroup").forEach(btn => btn.onclick = () => {
+    closeGroup();
+    editing = newGroup(); render();
+    window.scrollTo({ top: $("months").offsetTop - 10, behavior: "smooth" });
+  });
+  $("unsurebtn").onclick = () => save(true);
+  $("choosefree").onclick = () => { closeChoose(); save(false); };
+  $("chooseunsure").onclick = () => { closeChoose(); save(true); };
+  $("chooseback").onclick = closeChoose;
+  $("choose").addEventListener("click", e => { if (e.target === $("choose")) closeChoose(); });
+  $("notes").addEventListener("input", () => { if (!dirty) { changed(); renderBar(); } });
+  window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("hashchange", start);
+
+  // ---- Help panel ------------------------------------------------------------
+
+  let helpReturn = null;
+  function openHelp(e) {
+    helpReturn = e && e.currentTarget || document.activeElement;
+    $("help").hidden = false;
+    document.body.style.overflow = "hidden";
+    $("helpclose").focus();
+  }
+  function closeHelp() {
+    $("help").hidden = true;
+    document.body.style.overflow = "";
+    if (helpReturn && helpReturn.focus) helpReturn.focus();
+  }
+  $("helpbtn").onclick = openHelp;
+  document.querySelectorAll("[data-help]").forEach(b => b.onclick = openHelp);
+  $("helpclose").onclick = closeHelp;
+  $("help").addEventListener("click", e => { if (e.target === $("help")) closeHelp(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("help").hidden) closeHelp(); if (!$("choose").hidden) closeChoose(); } });
+
+  start();
+</script>
+</body>
+</html>

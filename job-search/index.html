@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Job Search Toolkit | Marcus Andrews Whispers at Machines</title>
+<meta name="description" content="Interviews you about your career, then scores real adverts against what you want.">
+<link rel="preload" href="../fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>body{--band:#421338;--lines:1,.62,.86}.study>.shot{view-transition-name:shot}</style>
+<script type="module" src="../case.js"></script>
+</head>
+<body class="case incase">
+<header class="top">
+  <a class="home on" href="../">Back to all projects</a>
+  <nav class="switch" aria-label="View"><a href="../">Explore</a><a href="../#list">List</a></nav>
+</header>
+<main>
+<div class="band"><canvas id="c" aria-hidden="true"></canvas><button class="hold" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pause motion</span></button>
+  <div><h1>Job Search Toolkit</h1><p>Knowing which jobs are worth the effort</p></div></div>
+<article class="study">
+  <span class="shot"><img src="../img/job-search.jpg" alt="The match list for a made-up candidate, showing two roles with a match score and a requirements met score for each"></span>
+  <section><h2>The problem</h2><div><p>A job advert tells you what the employer wants.  It does not tell you whether you would want the job.  Good applications also take time, so it matters which ones you pick.</p><p>I built a set of tools for my own search, then turned them into something other people could use.</p></div></section>
+  <section><h2>What it does</h2><div><p>The toolkit is twelve skills that turn Claude or ChatGPT into a job-search partner.  It interviews you about your career, works out what matters to you, scores adverts, and drafts applications.  It never sends anything.  You do that.</p><p>I also built a web version, so that people can use it without installing anything.  The picture above shows its results for Eleanor Vance, a coastal engineer who does not exist.  Each job gets two scores: how well it fits what she wants, and how much of the advert she can show she meets.</p><p>The web version runs only on my laptop for now, so there is nothing to press here.</p></div></section>
+  <section><h2>What went wrong</h2><div><p>The interviewer kept asking the same question twice.  My app checked that every reply ended with a question mark.  A reply such as "How many people?  A rough count is fine." failed the check, so the app made it ask again.</p><p>The job search was thinner than I hoped.  Eleanor's best targets are public agencies, and several of their job sites could not be read.</p></div></section>
+  <section><h2>How I built it with AI</h2><div><p>I ran a small team of AI agents.  One wrote the code, one reviewed it, one tested the running app, and one played the candidate.  I set the rules, read the results, and took the interview myself.</p><p>The reviewer earned its keep.  In one early round, it caught most of the serious faults before anyone used the app.</p></div></section>
+  <section><h2>How I checked it</h2><div><p>In one full run, Eleanor sent 47 messages, and none of the replies left her with nowhere to go.  In another, all 22 quotes used as evidence were found in her career profile, and all three totals matched a sum done by hand.</p><p>591 automated tests passed after the last round of fixes.</p></div></section>
+  <section><h2>Privacy, security, and cost</h2><div><p>A career history is personal, so this needed more care than my other builds.  The web version has only been tested with made-up people and my own details.  Tests also tried to make the agent read files it should not see, and the two gaps they found were closed.</p><p>One full run costs about 4 to 5 US dollars in AI use, with a hard limit on what each person can spend.</p></div></section>
+  <section><h2>What I learnt</h2><div><p>Wanting a job and being qualified for it are two different questions.  Putting them into one score hides both answers.</p></div></section>
+  <dl class="facts"><div><dt>Checked by</dt><dd>591 automated tests passed</dd></div><div><dt>Last checked</dt><dd><time datetime="2026-11">November 2026</time></dd></div></dl>
+  <p class="end"><a href="https://www.linkedin.com/in/marcus-andrews">LinkedIn</a><a href="mailto:marcus.k.s.andrews@gmail.com">marcus.k.s.andrews@gmail.com</a></p>
+</article>
+</main>
+</body>
+</html>

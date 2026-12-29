@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UK Travel Agent | Marcus Andrews Whispers at Machines</title>
+<meta name="description" content="Plans the whole of our UK trip, and reworks it when something changes.">
+<link rel="preload" href="../fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<style>body{--band:#10306b;--lines:.55,.78,1}.study>.shot{view-transition-name:shot}</style>
+<script type="module" src="../case.js"></script>
+</head>
+<body class="case incase">
+<header class="top">
+  <a class="home on" href="../">Back to all projects</a>
+  <nav class="switch" aria-label="View"><a href="../">Explore</a><a href="../#list">List</a></nav>
+</header>
+<main>
+<div class="band"><canvas id="c" aria-hidden="true"></canvas><button class="hold" data-pause="Pause motion" data-play="Play motion"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Pause motion</span></button>
+  <div><h1>UK Travel Agent</h1><p>One trip, three stops, and everyone we want to see</p></div></div>
+<article class="study">
+  <span class="shot"><img src="../img/travel-agent.jpg" alt="The trip map: a route from London to Chester to Shropshire drawn on a map of Britain, with the nights at each stop below"></span>
+  <section><h2>The problem</h2><div><p>Jeannie and I are planning a trip to the UK in spring 2027.  We want to see Mum and Michael near Chester, my school friends in Shropshire, and Murray and our friends in London.  Jeannie and I both want to see Arsenal play at home, and I would move the whole trip for it.</p><p>Flight sites answer one question at a time.  Claude read up on seven AI travel tools, and none of them described planning a whole route around several stops, several people, and plans that keep changing.  That became the job.</p></div></section>
+  <section class="demo"><h2>Try it</h2><p class="say">This is our real trip.  Drag the dates, change the nights, or tap a train, car, or flight to swap it.  Then open "What matters" and move the sliders to see the best route change.  It works best on a big screen.</p>
+    <iframe class="inline" src="map/" title="UK trip map" loading="lazy"></iframe>
+    <a class="btn" id="openDemo" href="map/">Open the map full screen</a>
+  </section>
+  <section><h2>What went wrong</h2><div><p>The agent kept missing good routes.  When asked for more detail, it often found a better trip than the one it had just recommended.  More rules did not fix that, so Claude wrote a script that lists the routes, and the agent chooses from the list.  Missed routes fell from 11 answers in 14 to 1 in 14.</p><p>The map had its own surprises.  Claude guessed that Mum's village was 3 miles from the station and asked me to check.  It is about 9, and her address was in my own files all along.</p></div></section>
+  <section><h2>How I built it with AI</h2><div><p>I instructed Claude to interview me until it understood the trip.  Jeannie had her own interview.  Claude wrote her questions in Thai, and I passed on her answers in her own words.  Cooking for the family and a walk with Mum both went into the plan.</p><p>The agent turns what we say into changes, and ordinary code does the sums.  That keeps it quick, and it stops the AI inventing prices.</p></div></section>
+  <section><h2>How I checked it</h2><div><p>There are 50 test trips.  15 are held back, so the agent cannot be tuned to pass them.  In the latest full round, 30 trips ran three times each.  By Claude's marks, 58 of the 90 answers passed, and separate blind markers passed 63.  Most of the fails left something out.  The rules have improved since, and the agent is not finished.</p><p>The map has its own test, which compared 1,029 route totals with the agent's sums.  All of them matched.  Ten fresh AI critics tried it, and the tenth called it ready.  I then used it myself, and found that the nights at each stop were buried.</p></div></section>
+  <section><h2>Privacy, security, and cost</h2><div><p>The agent recommends and links.  It never books, pays, or stores card or passport numbers.</p><p>In this copy, the chat gives three ready-made answers, and your changes stay in your own browser.  Some prices are old, some are estimates, and some are samples, so please do not book anything from it.</p></div></section>
+  <section><h2>What I learnt</h2><div><p>Tell an agent what to do when it does not know.  "Say it is unknown" got a shrug every time.  "Say so, and say who to ask" fixed that test.</p><p>People want to keep what they chose.  The map used to swap our trip for a cheaper one.  Now it offers the cheaper one and leaves ours alone.</p></div></section>
+  <dl class="facts"><div><dt>Checked by</dt><dd>1,029 route totals matched the agent's own sums</dd></div><div><dt>Last checked</dt><dd><time datetime="2026-12-26">26 December 2026</time></dd></div></dl>
+  <p class="end"><a href="https://www.linkedin.com/in/marcus-andrews">LinkedIn</a><a href="mailto:marcus.k.s.andrews@gmail.com">marcus.k.s.andrews@gmail.com</a></p>
+</article>
+</main>
+<dialog id="demo" aria-label="UK Travel Agent"><div class="bar"><span>UK Travel Agent</span><button>Close</button></div><iframe title="UK Travel Agent"></iframe></dialog>
+</body>
+</html>

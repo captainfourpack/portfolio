@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Trip map</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>UK trip 2027</h1>
+  <div class="dates">
+    <button type="button" id="day-less" aria-label="Move the whole trip a day earlier" title="Whole trip a day earlier">−</button>
+    <div class="slide">
+      <button type="button" id="date-text" data-pop="dates" title="Change the dates">Loading your trip…</button>
+      <div class="track"><div id="games"></div><div id="band" title="Drag to move the whole trip"></div><input type="range" id="leave" min="0" max="91" step="1" aria-label="Leave Bangkok"><input type="range" id="back" min="0" max="91" step="1" aria-label="Fly home"><div id="months" aria-hidden="true"></div></div>
+    </div>
+    <button type="button" id="day-more" aria-label="Move the whole trip a day later" title="Whole trip a day later">+</button>
+  </div>
+  <button type="button" id="undo" disabled>Undo</button>
+</header>
+
+<main>
+  <div id="map" aria-label="Map of your routes"></div>
+  <div class="over">
+    <button type="button" id="show-all" aria-pressed="false">Show all routes</button>
+    <button type="button" id="zoom" aria-pressed="false">Whole journey</button>
+  </div>
+  <div id="hunt" role="status" hidden><div><span class="spin"></span><span id="hunt-text"></span><button type="button" id="hunt-stop">Stop</button></div><i id="hunt-bar"></i></div>
+  <div id="working" role="status" hidden><span class="spin"></span><span id="working-text">Working it out…</span></div>
+</main>
+<div id="said" role="status" hidden></div>
+
+<button type="button" id="details" aria-expanded="false" aria-controls="nights trip"><span>Days at each stop</span><b id="fold-n"></b><i aria-hidden="true"></i></button>
+<section id="nights" aria-label="Nights at each stop">
+  <div class="how"><b id="n-all" aria-live="polite"></b><div class="two" role="group" aria-label="An extra night"><button type="button" data-fixed="0">Change length</button><button type="button" data-fixed="1">Keep length</button></div></div>
+  <div id="segs"></div>
+</section>
+<section id="trip" aria-label="Your trip, step by step"></section>
+<p id="cap">Prices are for two people, with flights, UK travel, and beds.</p>
+<section id="cards" aria-label="Routes to choose from"></section>
+
+<aside id="side">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-ask" aria-controls="ask" aria-selected="false">Ask the agent</button>
+    <button type="button" role="tab" id="tab-matters" aria-controls="matters" aria-selected="true">What matters</button>
+    <button type="button" id="side-close" aria-label="Close">×</button>
+  </div>
+  <div id="ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+    <div id="talk" aria-live="polite"></div>
+    <form id="ask-form">
+      <label class="hide" for="ask-text">Message to the agent</label>
+      <textarea id="ask-text" rows="2" maxlength="4000" placeholder="Tell me what you'd like to change"></textarea>
+      <button type="submit" id="ask-send">Send</button>
+    </form>
+  </div>
+  <div id="matters" role="tabpanel" aria-labelledby="tab-matters"></div>
+</aside>
+<nav id="foot"><button type="button" data-open="matters">What matters</button><button type="button" data-open="ask">Ask the agent</button></nav>
+<div id="shade" hidden></div>
+<div id="pop" role="dialog" aria-modal="false" hidden></div>
+
+<script src="static.js"></script>
+<script src="engine.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
