@@ -2,11 +2,18 @@
 import {swirl,funnel,motion,pauseButton,skipIfStill} from './swirl.js';
 const $=s=>document.querySelector(s),stage=$('#stage'),stalk=$('#stalk'),view=swirl($('#c'));
 const BG=[10/255,15/255,44/255],LINE=[.66,.73,.97];
-// Fixed places for nine projects, as fractions of the desktop stage.
-const SPOTS=[[.80,.70],[.52,.84],[.17,.79],[.91,.38],[.665,.37],[.93,.86],[.385,.68],[.70,.88],[.33,.89]];
+// Where the dots rest on screen, as fractions of the desktop stage.  The first eight were searched for, so no card covers another dot's name.
+// A ninth project uses the spare last place: check its card, because it hasn't been tested.
+const SPOTS=[[.819,.81],[.609,.778],[.092,.742],[.928,.223],[.521,.405],[.918,.541],[.447,.675],[.609,.16],[.27,.82]];
+const SHORT=[[.526,.73],[.142,.694],[.718,.80],[.907,.632],[.799,.16],[.94,.293],[.321,.767],[.792,.418],[.60,.45]]; // laptop screens under 800 pixels high
 const ARROW='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg>';
-// Short laptop screens move the first and third dots, so no card or line touches the title.
-const spot=(i,W,H)=>{const [x,y]=H<800&&{0:[.80,.75],2:[.36,.88]}[i]||SPOTS[i];return[W*x,H*y];};
+const LIFT=.62; // how far the lines rise under the chosen dot
+// The lines dip towards the middle, so step to the point that lands on the spot once the dip is counted.
+function rest(i){
+  const [a,b]=(view.H<800?SHORT:SPOTS)[i],x=view.W*a,y=view.H*b;let u=x,v=y,g;
+  for(let k=0;k<40;k++){g=view.ground(u,v);const s=view.project(g[0],funnel(Math.hypot(...g)),g[1]);u+=(x-s[0])*.5;v+=(y-s[1])*.5;}
+  return g;
+}
 const phone=()=>innerWidth<=760,found=new Set();
 let still=motion.reduced.matches,active=-1,t=20,spin=0,vel=0,turn=0,turnTo=0,hill=0,stir=0,mOn=0,mOnTo=0,last=0,visible=true;
 const mouse=[2,0],mouseTo=[2,0],focus=[1,0];
@@ -37,10 +44,12 @@ function layout(){
   const {W,H}=view;
   if(phone()){view.cx=W*.5;view.cy=H*.62;view.S=Math.min(W*.365,150);}
   else{view.cx=W*.645;view.cy=H*.6;view.S=Math.max(W*.185,H*.27);}
-  const cw=phone()?Math.round(P.length>3?Math.min(184,W*.47):Math.min(200,W*.51)):P.length>3?290:Math.min(350,W*.25,H*.45);
+  const cw=phone()?Math.round(P.length>3?Math.min(184,W*.47):Math.min(200,W*.51)):P.length>3?Math.max(230,Math.min(290,Math.round(W*.2))):Math.min(350,W*.25,H*.45);
   stage.style.setProperty('--cw',cw+'px');
   stage.classList.toggle('short',!phone()&&H<800); /* short laptop screens get a smaller card */
-  if(!phone())P.forEach((p,i)=>p.g=view.ground(...spot(i,W,H)));
+  P.forEach((p,i)=>{p.lift=1;if(phone())return;
+    p.g=rest(i);const f=funnel(Math.hypot(...p.g)),y=view.project(p.g[0],f,p.g[1])[1],up=y-view.project(p.g[0],f+LIFT,p.g[1])[1];
+    p.lift=Math.max(.3,Math.min(1,(y-100)/up));}); /* dots near the top rise less, so they stay below the menu */
   P.forEach(p=>{p.w=p.slot.offsetWidth;p.h=p.slot.offsetHeight;p.nw=p.mark.lastChild.offsetWidth;p.place=null;});
   if(phone()&&!still){ /* keep the card clear of the title on short screens */
     const T=$('#title').getBoundingClientRect().bottom-box.top+16,top=view.project(0,funnel(1.1)+.62,1.1)[1]-32-Math.max(...P.map(p=>p.h));
@@ -57,11 +66,11 @@ function anchor(p,i){
   else{x=p.g[0]+.05*Math.sin(t*.42+i*2.1);z=p.g[1]+.05*Math.cos(t*.36+i*1.7);}
   p.pos=[x,z];
   const d2=(x-focus[0])**2+(z-focus[1])**2;
-  p.s=view.project(x,funnel(Math.hypot(x,z))+.62*hill*Math.exp(-d2*6),z);
+  p.s=view.project(x,funnel(Math.hypot(x,z))+LIFT*hill*Math.exp(-d2*6),z);
 }
 function choosePlace(p){
   /* Plan for where the marker will be once the lines have risen under it. */
-  const [x,y]=view.project(p.pos[0],funnel(Math.hypot(...p.pos))+.62,p.pos[1]),g=38,T=$('#title').getBoundingClientRect(),B=stage.getBoundingClientRect();
+  const [x,y]=view.project(p.pos[0],funnel(Math.hypot(...p.pos))+LIFT*p.lift,p.pos[1]),g=38,T=$('#title').getBoundingClientRect(),B=stage.getBoundingClientRect();
   const tr=[T.left-B.left,T.top-B.top,(phone()?T.right:T.left+5.2*parseFloat(getComputedStyle($('#title .big')).fontSize))-B.left+16,T.bottom-B.top+16]; /* the title's settled width: it is wider while it fades in */
   const opts=phone()?[[-p.w/2,-32-p.h]]:[[-p.w/2,-g-p.h],...[.62,.4,.2,.05,.85].flatMap(k=>[[g,-p.h*k],[-g-p.w,-p.h*k]]),[-p.w/2,g]];
   if(!phone()&&(view.H<800||x>tr[2]))opts.splice(1,0,[tr[2]+8-x,view.H<800?84-y:-g-p.h]); /* just right of the title */
@@ -108,7 +117,7 @@ function frame(now){
   const p=P[active];
   if(p&&p.pos){
     focus[0]+=(p.pos[0]-focus[0])*(snap||ease(6));focus[1]+=(p.pos[1]-focus[1])*(snap||ease(6));
-    hill+=(1-hill)*(snap||ease(3));
+    hill+=(p.lift-hill)*(snap||ease(3));
   }
   draw();
 }
@@ -165,7 +174,7 @@ function onScroll(){
   $('.switch').classList.toggle('atlist',l);
   $('#toExplore').setAttribute('aria-current',!l);$('#toList').setAttribute('aria-current',l);
   $('.top').classList.toggle('onlist',over);$('.top').classList.toggle('over',over);$('.home').classList.toggle('on',over);
-  visible=scrollY<innerHeight*.98;
+  visible=list.getBoundingClientRect().top>0;
 }
 addEventListener('scroll',onScroll,{passive:true});
 
@@ -185,7 +194,7 @@ function setStill(){
   layout();onScroll();
 }
 motion.reduced.addEventListener('change',setStill);
-const shotOf=p=>(scrollY>innerHeight*.5?p.tile:p.slot).querySelector('.shot');
+const shotOf=p=>(scrollY>list.offsetTop-innerHeight*.5?p.tile:p.slot).querySelector('.shot');
 const byUrl=u=>P.findIndex(p=>u&&p.tile.href.replace(/index\.html$/,'')===u.replace(/index\.html$|#.*$/g,''));
 addEventListener('pageswap',e=>{skipIfStill(e);const p=e.activation&&P[byUrl(e.activation.entry.url)];if(e.viewTransition&&p)shotOf(p).style.viewTransitionName='shot';});
 addEventListener('pagereveal',e=>{

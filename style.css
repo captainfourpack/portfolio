@@ -93,7 +93,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pager{display:none;margin-left:auto}
 .pager button{width:44px;justify-content:center}
 
-/* List: a sheet that slides up over the swirl */
+/* List: a sheet that slides up over the swirl, after a stretch of scrolling where the swirl stays put */
+body:not(.still) .list{margin-top:30svh}
 .list{--bg:#f1f3fa;--fg:#0a0f2c;--mut:#4d587f;--line:rgba(10,15,44,.16);position:relative;z-index:10;background:var(--bg);color:var(--fg);border-radius:32px 32px 0 0;box-shadow:0 -30px 80px rgba(4,6,22,.55);min-height:100svh}
 .inner{max-width:1760px;margin:auto;padding:104px var(--pad) 70px}
 .lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:clamp(28px,4vw,52px)}
@@ -176,7 +177,8 @@ body{--lap:calc(var(--sh) + 72px)}
 .still .card{transform:none!important;opacity:1;visibility:visible;transition:none;height:100%}
 .still .marker,.still .stalk,.still .pager,.still #pause{display:none!important}
 .still .title .w,.still .title .w::after{animation:none}
-.paused .title .w,.paused .title .w::after,.paused .marker::before{animation-play-state:paused}
+.paused .title .w{animation:none}
+.paused .title .w::after,.paused .marker::before{animation-play-state:paused}
 
 /* Page change */
 ::view-transition-group(shot){animation-duration:.62s;animation-timing-function:cubic-bezier(.3,.75,.15,1)}
