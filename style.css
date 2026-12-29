@@ -254,3 +254,5 @@ dialog iframe{flex:1;width:100%;border:0}
 .grid.some .lead .meta h3{font-size:clamp(25px,2.4vw,36px);letter-spacing:-.03em;line-height:1.1}.grid.some .lead .meta p{font-size:inherit;margin-top:8px}.grid.some .lead .meta dl{margin-top:16px;padding-top:0}
 @media (max-width:760px){.grid.some .tile{grid-column:1}}
 .demo.open .btn{margin-top:0}
+/* A demo that needs room, such as the trip map, breaks out of the text column and fits between the menu and the foot of the window */
+@media (min-width:1001px){.demo iframe.broad{position:relative;left:50%;transform:translateX(-50%);width:min(100vw - 2*var(--pad) - 16px,1800px);height:clamp(700px,100svh - 100px,1100px)}}
